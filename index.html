@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="AI-powered product and chemical information analyzer">
+
+    <title>Product Chemical Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            🧪 Chem<span>Scan AI</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#analyzer">Analyzer</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">
+                AI-POWERED PRODUCT ANALYSIS
+            </p>
+
+            <h1>
+                Understand What's<br>
+                <span>Inside Your Product</span>
+            </h1>
+
+            <p class="hero-text">
+                Upload a product image and discover its ingredients,
+                chemical components, benefits, possible risks,
+                precautions and more.
+            </p>
+
+            <a href="#analyzer" class="start-btn">
+                Start Analysis →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <div class="science-card">
+                🧪
+            </div>
+
+            <div class="floating-card card-one">
+                🔬 Chemical Analysis
+            </div>
+
+            <div class="floating-card card-two">
+                🌐 Multilingual AI
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ANALYZER SECTION ================= -->
+
+    <section id="analyzer" class="analyzer-section">
+
+        <div class="section-heading">
+
+            <p class="small-title">
+                PRODUCT ANALYZER
+            </p>
+
+            <h2>
+                Analyze Your Product
+            </h2>
+
+            <p>
+                Upload a clear photo of the product label
+                to begin the analysis.
+            </p>
+
+        </div>
+
+
+        <!-- Upload Area -->
+
+        <div class="analyzer-container">
+
+            <div class="upload-box" id="uploadBox">
+
+                <div class="upload-icon">
+                    📷
+                </div>
+
+                <h3>
+                    Upload Product Image
+                </h3>
+
+                <p>
+                    Upload a JPG, JPEG or PNG image
+                </p>
+
+                <label for="productImage" class="upload-btn">
+                    Choose Image
+                </label>
+
+                <input
+                    type="file"
+                    id="productImage"
+                    accept="image/png, image/jpeg, image/jpg"
+                    hidden
+                >
+
+                <p class="upload-note">
+                    Make sure the ingredients label is clearly visible.
+                </p>
+
+            </div>
+
+
+            <!-- Image Preview -->
+
+            <div class="preview-container" id="previewContainer">
+
+                <h3>
+                    Product Preview
+                </h3>
+
+                <img
+                    id="imagePreview"
+                    src=""
+                    alt="Uploaded product preview"
+                >
+
+                <button
+                    id="analyzeButton"
+                    class="analyze-btn"
+                >
+                    🔍 Analyze Product
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= LOADING ================= -->
+
+    <section class="loading-section" id="loadingSection">
+
+        <div class="loader"></div>
+
+        <h3>
+            Analyzing Product...
+        </h3>
+
+        <p>
+            Reading ingredients and preparing information.
+        </p>
+
+    </section>
+
+
+    <!-- ================= RESULTS ================= -->
+
+    <section class="results-section" id="resultsSection">
+
+        <div class="section-heading">
+
+            <p class="small-title">
+                ANALYSIS RESULT
+            </p>
+
+            <h2>
+                Product Information
+            </h2>
+
+        </div>
+
+
+        <!-- Product Information -->
+
+        <div class="product-info-card">
+
+            <div>
+
+                <p class="result-label">
+                    PRODUCT NAME
+                </p>
+
+                <h3 id="productName">
+                    Product Name
+                </h3>
+
+            </div>
+
+            <div>
+
+                <p class="result-label">
+                    OVERALL RISK
+                </p>
+
+                <span id="riskLevel" class="risk-badge">
+                    Moderate
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Chemical Components -->
+
+        <div class="result-grid">
+
+            <div class="result-card">
+
+                <div class="result-icon">
+                    🧪
+                </div>
+
+                <h3>
+                    Chemical / Ingredients
+                </h3>
+
+                <ul id="ingredientList">
+
+                    <li>Ingredient information will appear here.</li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Benefits -->
+
+            <div class="result-card">
+
+                <div class="result-icon">
+                    ✅
+                </div>
+
+                <h3>
+                    Benefits
+                </h3>
+
+                <p id="benefits">
+                    Benefits will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- Possible Effects -->
+
+            <div class="result-card warning-card">
+
+                <div class="result-icon">
+                    ⚠️
+                </div>
+
+                <h3>
+                    Possible Effects
+                </h3>
+
+                <p id="effects">
+                    Possible effects will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- Health Concerns -->
+
+            <div class="result-card">
+
+                <div class="result-icon">
+                    🩺
+                </div>
+
+                <h3>
+                    Health Concerns
+                </h3>
+
+                <p id="healthConcerns">
+                    Health-related information will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- Who Should Be Careful -->
+
+            <div class="result-card">
+
+                <div class="result-icon">
+                    👥
+                </div>
+
+                <h3>
+                    Who Should Be Careful?
+                </h3>
+
+                <p id="caution">
+                    Information will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- Safety -->
+
+            <div class="result-card">
+
+                <div class="result-icon">
+                    🛡️
+                </div>
+
+                <h3>
+                    Safety Precautions
+                </h3>
+
+                <p id="precautions">
+                    Safety information will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= AI CHAT ================= -->
+
+    <section class="chat-section">
+
+        <div class="section-heading">
+
+            <p class="small-title">
+                AI ASSISTANT
+            </p>
+
+            <h2>
+                Ask About This Product
+            </h2>
+
+            <p>
+                Ask your question in your preferred language.
+                The AI will automatically respond in the same language.
+            </p>
+
+        </div>
+
+
+        <div class="chat-container">
+
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="ai-message">
+
+                    <strong>🧪 ChemScan AI</strong>
+
+                    <p>
+                        Upload and analyze a product first.
+                        Then you can ask me questions about its
+                        ingredients and possible effects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chat-input-area">
+
+                <input
+                    type="text"
+                    id="questionInput"
+                    placeholder="Ask your question in Tamil, English or Hindi..."
+                >
+
+                <button
+                    id="askButton"
+                    class="ask-btn"
+                >
+                    Send
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features-section">
+
+        <div class="section-heading">
+
+            <p class="small-title">
+                FEATURES
+            </p>
+
+            <h2>
+                What ChemScan AI Can Do
+            </h2>
+
+        </div>
+
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <span>📷</span>
+                <h3>Image Analysis</h3>
+                <p>
+                    Analyze product labels from uploaded images.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <span>🧪</span>
+                <h3>Chemical Analysis</h3>
+                <p>
+                    Identify and explain ingredients and chemicals.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <span>⚠️</span>
+                <h3>Risk Information</h3>
+                <p>
+                    Understand possible risks and safety concerns.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <span>🌐</span>
+                <h3>Multilingual AI</h3>
+                <p>
+                    Ask questions in your language and receive
+                    answers in the same language.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section id="about" class="about-section">
+
+        <div class="about-content">
+
+            <p class="small-title">
+                ABOUT THE PROJECT
+            </p>
+
+            <h2>
+                Making Product Information Easier to Understand
+            </h2>
+
+            <p>
+                ChemScan AI is an educational AI-powered system
+                designed to help users understand the ingredients
+                and chemical components present in everyday products.
+            </p>
+
+            <p>
+                The system analyzes product labels and presents
+                information about ingredients, benefits, possible
+                risks and safety precautions in a simple format.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DISCLAIMER ================= -->
+
+    <section class="disclaimer">
+
+        <h3>
+            ⚠️ Important Information
+        </h3>
+
+        <p>
+            This application is intended for educational and
+            informational purposes only. The information provided
+            should not be considered medical diagnosis or treatment
+            advice. Always consult a qualified healthcare professional
+            for medical concerns.
+        </p>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="logo">
+            🧪 Chem<span>Scan AI</span>
+        </div>
+
+        <p>
+            AI-Powered Product & Chemical Information Analyzer
+        </p>
+
+        <p>
+            © 2026 ChemScan AI. College Project.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
